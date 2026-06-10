@@ -69,12 +69,11 @@ end
 
 # ∂Pᵢ/∂Vⱼ
 function dPdV(V, δ, i, j)
+    diag = V[i] * Y_mag[i, j] * cos(a(δ, i, j))
     if i == j
-        return sum(V[k] * Y_mag[i, k] * cos(a(δ, i, k)) for k in eachindex(V)) +
-               V[i] * Y_mag[i, i] * cos(a(δ, i, i))
-    else
-        return V[i] * Y_mag[i, j] * cos(a(δ, i, j))
+        diag += sum(V[k] * Y_mag[i, k] * cos(a(δ, i, k)) for k in eachindex(V))
     end
+    return diag
 end
 
 # ∂Qᵢ/∂δⱼ
@@ -88,12 +87,11 @@ end
 
 # ∂Qᵢ/∂Vⱼ
 function dQdV(V, δ, i, j)
+    diag = V[i] * Y_mag[i, j] * sin(a(δ, i, j))
     if i == j
-        return sum(V[k] * Y_mag[i, k] * sin(a(δ, i, k)) for k in eachindex(V)) +
-               V[i] * Y_mag[i, i] * sin(a(δ, i, i))
-    else
-        return V[i] * Y_mag[i, j] * sin(a(δ, i, j))
+        diag += sum(V[k] * Y_mag[i, k] * sin(a(δ, i, k)) for k in eachindex(V))
     end
+    return diag
 end
 
 # ─────────────────────────────────────────────────────────────────────────────
